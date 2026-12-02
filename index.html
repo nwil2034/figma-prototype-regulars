@@ -20,17 +20,13 @@
       height: 100%;
       overflow: hidden;
       background-color: #000000;
-      /* Locks the page so Safari cannot scroll underneath the floating bar */
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
     }
     #app-container {
       width: 100%;
-      /* Dynamically shrinks to the exact unobstructed space above the bottom bar */
-      height: 100dvh;
+      /* Leaves 65px at the bottom so the iframe clears Safari's floating bar */
+      height: calc(100dvh - 65px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -53,22 +49,5 @@
       loading="eager">
     </iframe>
   </div>
-
-  <script>
-    function lockHeight() {
-      const container = document.getElementById('app-container');
-      // Subtract a small buffer if Safari's floating bar overlaps the visual viewport
-      const visibleHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      container.style.height = visibleHeight + 'px';
-    }
-
-    lockHeight();
-    window.addEventListener('resize', lockHeight);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', lockHeight);
-    }
-  </script>
 </body>
 </html>
-
-
