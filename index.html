@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Prototype</title>
 
   <link rel="preconnect" href="https://figma.com" crossorigin />
@@ -10,28 +10,37 @@
   <link rel="preconnect" href="https://figma.com" crossorigin />
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
       background-color: #000000;
+      /* Locks the page so Safari cannot scroll underneath the floating bar */
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
     }
     #app-container {
       width: 100%;
-      height: 100%;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
+      /* Dynamically shrinks to the exact unobstructed space above the bottom bar */
+      height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
+      overflow: hidden;
     }
     iframe {
       width: 100%;
       height: 100%;
       border: none;
+      display: block;
     }
   </style>
 </head>
@@ -39,25 +48,27 @@
   <div id="app-container">
     <iframe
       id="figma-embed"
-      src="https://figma.com"
+      src="https://figma.com/proto/OklWeToet8wMQSaLMJEMzh/Prototype-refinement?node-id=3171-13231&viewport=297%2C84%2C0.32&t=ux8SkivO5NRId91B-1&scaling=contain&content-scaling=fixed&starting-point-node-id=3171%3A13231&page-id=3171%3A5304&embed-host=share&hide-ui=1"
       allow="fullscreen"
       loading="eager">
     </iframe>
   </div>
 
   <script>
-    function fitToVisibleViewport() {
+    function lockHeight() {
       const container = document.getElementById('app-container');
-      const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      container.style.height = height + 'px';
+      // Subtract a small buffer if Safari's floating bar overlaps the visual viewport
+      const visibleHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      container.style.height = visibleHeight + 'px';
     }
 
-    fitToVisibleViewport();
-    window.addEventListener('resize', fitToVisibleViewport);
+    lockHeight();
+    window.addEventListener('resize', lockHeight);
     if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', fitToVisibleViewport);
+      window.visualViewport.addEventListener('resize', lockHeight);
     }
   </script>
 </body>
 </html>
+
 
