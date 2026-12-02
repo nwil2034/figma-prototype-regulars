@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Prototype</title>
 
-  <!-- Start connecting to Figma's servers immediately -->
   <link rel="preconnect" href="https://figma.com" crossorigin />
   <link rel="preconnect" href="https://figma.com" crossorigin />
   <link rel="preconnect" href="https://figma.com" crossorigin />
@@ -14,54 +13,51 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       overflow: hidden;
       background-color: #000000;
-    }
-    #loader {
       position: fixed;
       inset: 0;
-      background: #000000;
+    }
+    #app-container {
+      width: 100%;
+      height: 100%;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
       display: flex;
       justify-content: center;
       align-items: center;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 14px;
-      z-index: 10;
-      transition: opacity 0.2s ease;
     }
     iframe {
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       border: none;
     }
   </style>
 </head>
 <body>
-  <div id="loader">Loading...</div>
-
-  <iframe
-    id="figma-embed"
-    src="https://www.figma.com/proto/OklWeToet8wMQSaLMJEMzh/Prototype-refinement?node-id=3171-13231&viewport=297%2C84%2C0.32&t=ux8SkivO5NRId91B-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=3171%3A13231&page-id=3171%3A5304"   allow="fullscreen"
-    loading="eager">
-  </iframe>
+  <div id="app-container">
+    <iframe
+      id="figma-embed"
+      src="https://embed.figma.com/proto/OklWeToet8wMQSaLMJEMzh/Prototype-refinement?node-id=3171-13231&viewport=297%2C84%2C0.32&scaling=contain&content-scaling=fixed&starting-point-node-id=3171%3A13231&page-id=3171%3A5304&embed-host=share&hide-ui=1"
+      allow="fullscreen"
+      loading="eager">
+    </iframe>
+  </div>
 
   <script>
-    const loader = document.getElementById('loader');
+    function fitToVisibleViewport() {
+      const container = document.getElementById('app-container');
+      const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      container.style.height = height + 'px';
+    }
 
-    // Reveal the iframe the exact instant Figma's engine signals it has rendered
-    window.addEventListener('message', (event) => {
-      if (event.origin.includes('figma.com') && event.data?.type === 'INITIAL_LOAD') {
-        loader.style.opacity = '0';
-        setTimeout(() => loader.remove(), 200);
-      }
-    });
-
-    // Fallback in case the message event is blocked
-    setTimeout(() => {
-      if (loader) loader.remove();
-    }, 6000);
+    fitToVisibleViewport();
+    window.addEventListener('resize', fitToVisibleViewport);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', fitToVisibleViewport);
+    }
   </script>
 </body>
 </html>
+
