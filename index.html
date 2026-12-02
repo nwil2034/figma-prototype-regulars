@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Prototype</title>
-
-  <link rel="preconnect" href="https://figma.com" crossorigin />
-
   <style>
     * {
       margin: 0;
@@ -15,36 +12,25 @@
     }
     html, body {
       width: 100%;
-      height: 100%;
+      /* dvh accounts for Safari's dynamic address/bottom bars */
+      height: 100dvh;
       overflow: hidden;
       background-color: #000000;
-      position: fixed;
-      inset: 0;
-    }
-    #app-container {
-      width: 100%;
-      height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
     }
     iframe {
       width: 100%;
-      height: 100%;
+      height: 100dvh;
       border: none;
-      display: block;
     }
   </style>
 </head>
 <body>
-  <div id="app-container">
-    <iframe
-      id="figma-embed"
-      src="https://embed.figma.com/proto/OklWeToet8wMQSaLMJEMzh/Prototype-refinement?node-id=3171-13231&viewport=297%2C84%2C0.32&scaling=contain&content-scaling=fixed&starting-point-node-id=3171%3A13231&page-id=3171%3A5304&embed-host=share&hide-ui=1"
-      allow="fullscreen"
-      loading="eager">
-    </iframe>
-  </div>
+  <iframe
+    src="https://embed.figma.com/proto/OklWeToet8wMQSaLMJEMzh/Prototype-refinement?node-id=3171-13246&viewport=219%2C285%2C0.39&scaling=scale-down&content-scaling=fixed&starting-point-node-id=3171%3A13231&page-id=3171%3A5304&show-proto-sidebar=1&embed-host=share"
+    allowfullscreen>
+  </iframe>
 </body>
 </html>
